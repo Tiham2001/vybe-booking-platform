@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import type { ReactNode } from 'react'
 
 export type PortalKey = 'customer' | 'owner' | 'admin'
 
@@ -31,7 +32,7 @@ const labels: Record<PortalKey, string> = {
   admin: 'PLATFORM CONTROL',
 }
 
-type Props = { portal: PortalKey; children: React.ReactNode }
+type Props = { portal: PortalKey; children: ReactNode }
 
 export default function PortalLayout({ portal, children }: Props) {
   return (
