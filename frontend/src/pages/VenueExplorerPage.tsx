@@ -87,12 +87,14 @@ function buildScene(stadium: boolean, zones: Array<{ rows: number; seatsPerRow: 
 function VenueCanvas({ stadium, zones }: { stadium: boolean; zones: Array<{ rows: number; seatsPerRow: number; color: string }> }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [dragging, setDragging] = useState(false)
+  const [webglUnavailable, setWebglUnavailable] = useState(false)
   const camera = useRef({ yaw: 0.35, pitch: 0.72, distance: stadium ? 19 : 17, lastX: 0, lastY: 0 })
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
     const gl = canvas.getContext('webgl', { antialias: true, alpha: false })
-    if (!gl) return
+    if (!gl) { setWebglUnavailable(true); return }
+    setWebglUnavailable(false)
     const compile = (type: number, source: string) => {
       const shader = gl.createShader(type)
       if (!shader) return null
@@ -100,11 +102,11 @@ function VenueCanvas({ stadium, zones }: { stadium: boolean; zones: Array<{ rows
       return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null
     }
     const vs = compile(gl.VERTEX_SHADER, vertexShader), fs = compile(gl.FRAGMENT_SHADER, fragmentShader)
-    if (!vs || !fs) return
+    if (!vs || !fs) { setWebglUnavailable(true); return }
     const program = gl.createProgram()
-    if (!program) return
+    if (!program) { setWebglUnavailable(true); return }
     gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program)
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { setWebglUnavailable(true); return }
     const scene = buildScene(stadium, zones)
     const positionBuffer = gl.createBuffer(), colorBuffer = gl.createBuffer()
     gl.useProgram(program)
@@ -137,14 +139,14 @@ function VenueCanvas({ stadium, zones }: { stadium: boolean; zones: Array<{ rows
     return () => { window.cancelAnimationFrame(frame); gl.deleteBuffer(positionBuffer); gl.deleteBuffer(colorBuffer); gl.deleteProgram(program) }
   }, [stadium, zones])
   const onPointerDown = (event: PointerEvent<HTMLCanvasElement>) => { setDragging(true); camera.current.lastX = event.clientX; camera.current.lastY = event.clientY; event.currentTarget.setPointerCapture(event.pointerId) }
-  const onPointerMove = (event: React.PointerEvent<HTMLCanvasElement>) => {
+  const onPointerMove = (event: PointerEvent<HTMLCanvasElement>) => {
     if (!dragging) return
     const dx = event.clientX - camera.current.lastX, dy = event.clientY - camera.current.lastY
     camera.current.yaw += dx * 0.008
     camera.current.pitch = Math.max(0.18, Math.min(1.35, camera.current.pitch + dy * 0.006))
     camera.current.lastX = event.clientX; camera.current.lastY = event.clientY
   }
-  return <div className="venue-canvas-wrap"><canvas ref={canvasRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => setDragging(false)} onPointerCancel={() => setDragging(false)} onWheel={(event) => { camera.current.distance = Math.max(9, Math.min(30, camera.current.distance + event.deltaY * 0.018)) }} aria-label={stadium ? 'Interactive 3D stadium model' : 'Interactive 3D cinema auditorium model'} /><div className="venue-canvas-hint">DRAG TO ROTATE · SCROLL TO ZOOM</div></div>
+  return <div className="venue-canvas-wrap">{webglUnavailable && <div className="venue-webgl-fallback">This device or browser could not start WebGL. Try an updated browser with hardware acceleration enabled.</div>}<canvas ref={canvasRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => setDragging(false)} onPointerCancel={() => setDragging(false)} onWheel={(event) => { camera.current.distance = Math.max(9, Math.min(30, camera.current.distance + event.deltaY * 0.018)) }} aria-label={stadium ? 'Interactive 3D stadium model' : 'Interactive 3D cinema auditorium model'} /><div className="venue-canvas-hint">DRAG TO ROTATE · SCROLL TO ZOOM</div></div>
 }
 
 export default function VenueExplorerPage() {
@@ -153,7 +155,6 @@ export default function VenueExplorerPage() {
   const stadium = experience?.experienceType === 'stadium'
   const savedLayout = getStudioLayout()
   const zones = savedLayout.zones.length ? savedLayout.zones : [{ rows: 4, seatsPerRow: 12, color: '#a78bfa' }]
-  const [mode, setMode] = useState<'overview' | 'close'>('overview')
   if (!experience || (experience.experienceType !== 'cinema' && experience.experienceType !== 'stadium')) {
     return <PortalLayout portal="customer"><section className="venue-explorer-page"><h1>3D venue preview unavailable</h1><p>This experience does not have a cinema or stadium scene in this milestone.</p><Link to="/customer/discover">Back to discovery</Link></section></PortalLayout>
   }
