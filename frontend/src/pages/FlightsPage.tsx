@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { saveBookingDraft } from '../data/booking'
 import PortalLayout from './PortalLayout'
 
 type Flight = { id: string; airline: string; code: string; departure: string; arrival: string; duration: string; stops: string; price: number; accent: string }
@@ -28,6 +29,7 @@ const dateValue = (date: Date) => {
 const addDays = (days: number) => { const date = new Date(); date.setDate(date.getDate() + days); return dateValue(date) }
 
 export default function FlightsPage() {
+  const navigate = useNavigate()
   const [tripType, setTripType] = useState<'one-way' | 'round-trip'>('round-trip')
   const [origin, setOrigin] = useState('CCU')
   const [destination, setDestination] = useState('BLR')
@@ -130,6 +132,24 @@ export default function FlightsPage() {
           </div>
           <div className="flight-total-row"><div><small>DEMO TRIP TOTAL</small><strong>₹{total.toLocaleString('en-IN')}</strong></div><span className="flight-not-booked">Not booked</span></div>
           <p className="flight-demo-note">This is a review-only preview. No passenger details have been collected, no reservation has been created and no payment has been taken.</p>
+          <button type="button" className="experience-continue" onClick={() => {
+            saveBookingDraft({
+              category: 'Flights',
+              title: `${from?.city} to ${to?.city} flight`,
+              venue: `${chosenFlight.airline} · ${chosenFlight.code}`,
+              schedule: tripType === 'round-trip' ? `${departureDate} — ${returnDate}` : departureDate,
+              details: [
+                { label: 'Route', value: `${from?.city} (${origin}) → ${to?.city} (${destination})` },
+                { label: 'Trip type', value: tripType === 'round-trip' ? 'Round trip' : 'One way' },
+                { label: 'Passengers', value: `${adults} adult · ${children} child · ${infants} infant` },
+                { label: 'Cabin / fare', value: `${cabin} · ${fare}` },
+                { label: 'Seat preference', value: seat },
+              ],
+              total,
+              currency: 'INR',
+            })
+            navigate('/customer/checkout')
+          }}>Continue to checkout <span>→</span></button>
         </section>}
         <p className="discovery-demo-disclaimer">VYBE flight preview · Airlines, schedules, fares, routes and availability are illustrative demo data and do not represent real offers.</p>
       </div>
