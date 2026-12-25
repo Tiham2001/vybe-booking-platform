@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { saveBookingDraft } from '../data/booking'
 import PortalLayout from './PortalLayout'
 import { experiences } from '../data/experiences'
 
@@ -22,6 +23,7 @@ const diningTables = ['Window table', 'Terrace table', 'Indoor table', 'Lounge t
 
 export default function ExperienceDetailPage() {
   const { id } = useParams<{ id: string }>()
+  const navigate = useNavigate()
   const experience = experiences.find((item) => item.id === id)
   const [selectedSession, setSelectedSession] = useState('')
   const [selectedSeats, setSelectedSeats] = useState<string[]>([])
@@ -66,6 +68,19 @@ export default function ExperienceDetailPage() {
     setSelectedSeats([])
   }
 
+  const proceedToCheckout = (details: Array<{ label: string; value: string }>) => {
+    saveBookingDraft({
+      category: experience.category,
+      title: experience.title,
+      venue: experience.venueName,
+      schedule: isDining ? `${visitDate} · ${selectedSession}` : `${experience.dateLabel} · ${selectedSession}`,
+      details,
+      total,
+      currency: 'INR',
+    })
+    navigate('/customer/checkout')
+  }
+
   const canContinue = (isCinema || isStadium)
     ? Boolean(selectedSession)
     : isEvent || isAttraction
@@ -95,6 +110,7 @@ export default function ExperienceDetailPage() {
         <div className="seat-map-grid">{seatRows.map((row) => <div className="seat-map-row" key={row}><span>{row}</span>{seatColumns.map((column) => { const seat = `${row}${column}`; const unavailable = unavailableSeats.has(seat); const selected = selectedSeats.includes(seat); return <button type="button" key={seat} aria-label={`Seat ${seat}`} title={`Seat ${seat}${unavailable ? ' unavailable' : ''}`} disabled={unavailable} className={unavailable ? 'unavailable' : selected ? 'selected' : ''} onClick={() => toggleSeat(seat)}>{column}</button> })}</div>)}</div>
         <div className="seat-map-legend"><span><i className="available" />Available</span><span><i className="chosen" />Selected</span><span><i className="unavailable" />Unavailable</span></div>
         <div className="seat-selection-summary"><div><small>SELECTED SEATS</small><strong>{selectedSeats.length ? [...selectedSeats].sort().join(', ') : 'None selected'}</strong></div><div><small>DEMO TOTAL</small><strong>₹{total.toLocaleString('en-IN')}</strong></div></div>
+        <button type="button" className="experience-continue" disabled={selectedSeats.length === 0} onClick={() => proceedToCheckout([{ label: 'Session', value: selectedSession }, { label: 'Selected seats', value: [...selectedSeats].sort().join(', ') }])}>Continue to checkout <span>→</span></button>
         <p className="experience-coming-soon">Seat selection is local demo state only. Booking holds, live inventory, payments and confirmation are not connected yet.</p>
       </section>}
 
@@ -135,6 +151,7 @@ export default function ExperienceDetailPage() {
         <span className="portal-eyebrow">STEP 02 / REVIEW YOUR SELECTION</span><h2>{isDining ? 'Reservation request summary' : 'Ticket selection summary'}</h2>
         <div className="category-review-list"><div><span>Experience</span><strong>{experience.title}</strong></div>{visitDate && <div><span>{isDining ? 'Reservation date' : 'Visit date'}</span><strong>{visitDate}</strong></div>}<div><span>{isDining ? 'Arrival time' : isAttraction ? 'Entry time' : 'Session'}</span><strong>{selectedSession}</strong></div>{isDining ? <><div><span>Party size</span><strong>{partySize} guests</strong></div><div><span>Preferred table</span><strong>{selectedTable}</strong></div></> : <><div><span>Ticket type</span><strong>{selectedTicket}</strong></div><div><span>Quantity</span><strong>{ticketQuantity}</strong></div></>}</div>
         <div className="seat-selection-summary"><div><small>{isDining ? 'ESTIMATED MINIMUM' : 'DEMO TOTAL'}</small><strong>₹{total.toLocaleString('en-IN')}</strong></div><div><small>STATUS</small><strong>Not booked</strong></div></div>
+        <button type="button" className="experience-continue" onClick={() => proceedToCheckout(isDining ? [{ label: 'Party size', value: `${partySize} guests` }, { label: 'Preferred table', value: selectedTable }] : [{ label: 'Ticket type', value: selectedTicket }, { label: 'Quantity', value: String(ticketQuantity) }])}>Continue to checkout <span>→</span></button>
         <p className="experience-coming-soon">This is a review-only preview. No reservation or ticket has been created and no payment has been taken.</p>
       </section>}
 
