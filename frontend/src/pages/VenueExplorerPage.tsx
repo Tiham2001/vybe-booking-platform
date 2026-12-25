@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import PortalLayout from './PortalLayout'
 import { experiences } from '../data/experiences'
@@ -136,7 +136,7 @@ function VenueCanvas({ stadium, zones }: { stadium: boolean; zones: Array<{ rows
     render()
     return () => { window.cancelAnimationFrame(frame); gl.deleteBuffer(positionBuffer); gl.deleteBuffer(colorBuffer); gl.deleteProgram(program) }
   }, [stadium, zones])
-  const onPointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => { setDragging(true); camera.current.lastX = event.clientX; camera.current.lastY = event.clientY; event.currentTarget.setPointerCapture(event.pointerId) }
+  const onPointerDown = (event: PointerEvent<HTMLCanvasElement>) => { setDragging(true); camera.current.lastX = event.clientX; camera.current.lastY = event.clientY; event.currentTarget.setPointerCapture(event.pointerId) }
   const onPointerMove = (event: React.PointerEvent<HTMLCanvasElement>) => {
     if (!dragging) return
     const dx = event.clientX - camera.current.lastX, dy = event.clientY - camera.current.lastY
