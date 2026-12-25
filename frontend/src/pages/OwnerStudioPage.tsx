@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import PortalLayout from './PortalLayout'
 import { getStudioLayout, saveStudioLayout, type StudioLayout, type StudioZone } from '../data/owner'
+import { VenueCanvas } from './VenueExplorerPage'
 
 const zoneColors = ['#a78bfa', '#60a5fa', '#34d399', '#fbbf24', '#fb7185']
 
@@ -68,6 +69,11 @@ export default function OwnerStudioPage() {
             <button type="button" className="studio-remove-zone" onClick={() => removeZone(selected.id)}>Remove this zone</button>
           </div>}
         </aside>
+      </section>
+      <section className="studio-3d-preview">
+        <div className="studio-3d-preview-heading"><div><span className="portal-eyebrow">INTERACTIVE PREVIEW / WEBGL</span><h2>{layout.venueType === 'Stadium' ? 'Explore your stadium structure' : 'Explore your venue structure'}</h2><p>Drag to rotate and scroll to zoom. This conceptual model uses your current seating-zone dimensions.</p></div><span className="studio-3d-preview-tag">EARLY 3D FOUNDATION</span></div>
+        <VenueCanvas stadium={layout.venueType === 'Stadium'} zones={layout.zones} />
+        <p className="studio-3d-preview-disclaimer">This is generated geometry, not a surveyed venue scan. Changes in the editor are reflected in this preview; save the layout to keep your configuration in this browser.</p>
       </section>
       <div className="studio-next-note"><strong>What comes next</strong><p>Future 3D milestones will connect venue assets, calibrated geometry, camera controls and view-from-seat previews. This milestone saves the structured venue layout that those tools can build on.</p></div>
     </PortalLayout>
