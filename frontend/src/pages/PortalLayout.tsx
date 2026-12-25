@@ -2,7 +2,6 @@ import { Link, useLocation } from 'react-router-dom'
 import type { ReactNode } from 'react'
 
 export type PortalKey = 'customer' | 'owner' | 'admin'
-
 type NavItem = { label: string; target: string; icon: string }
 
 const navigation: Record<PortalKey, NavItem[]> = {
@@ -36,20 +35,21 @@ type Props = { portal: PortalKey; children: ReactNode }
 
 export default function PortalLayout({ portal, children }: Props) {
   const { pathname } = useLocation()
-
-  const customerPath = (target: string) => {
-    if (target === 'overview') return '/customer'
-    if (target === 'discover') return '/customer/discover'
-    return `/customer#${target}`
-  }
-
-  const isActive = (target: string, index: number) => {
-    if (portal === 'customer') {
-      if (target === 'overview') return pathname === '/customer'
-      if (target === 'discover') return pathname === '/customer/discover'
-      return false
-    }
-    return index === 0
+  const base = `/${portal}`
+  const activeTarget = pathname === base ? 'overview' : pathname.slice(base.length + 1).split('/')[0]
+  const destination = (target: string) => target === 'overview' ? base : `${base}/${target}`
+  const renderLink = (item: NavItem) => {
+    const active = activeTarget === item.target
+    return (
+      <Link
+        className={active ? 'workspace-nav-link active' : 'workspace-nav-link'}
+        to={destination(item.target)}
+        key={item.target}
+        aria-current={active ? 'page' : undefined}
+      >
+        <span className="workspace-nav-icon" aria-hidden="true">{item.icon}</span><span>{item.label}</span>
+      </Link>
+    )
   }
 
   return (
@@ -58,22 +58,7 @@ export default function PortalLayout({ portal, children }: Props) {
         <Link className="workspace-brand" to="/"><span className="brand-mark">V</span><span>VYBE<span className="brand-dot">.</span></span></Link>
         <div className="workspace-label">{labels[portal]}</div>
         <nav className="workspace-nav" aria-label={labels[portal]}>
-          {navigation[portal].map((item, index) => (
-            portal === 'customer' ? (
-              <Link
-                className={isActive(item.target, index) ? 'workspace-nav-link active' : 'workspace-nav-link'}
-                to={customerPath(item.target)}
-                key={item.target}
-                aria-current={isActive(item.target, index) ? 'page' : undefined}
-              >
-                <span className="workspace-nav-icon" aria-hidden="true">{item.icon}</span><span>{item.label}</span>
-              </Link>
-            ) : (
-              <a className={isActive(item.target, index) ? 'workspace-nav-link active' : 'workspace-nav-link'} href={`#${item.target}`} key={item.target}>
-                <span className="workspace-nav-icon" aria-hidden="true">{item.icon}</span><span>{item.label}</span>
-              </a>
-            )
-          ))}
+          {navigation[portal].map(renderLink)}
         </nav>
         <div className="workspace-sidebar-bottom">
           <div className="workspace-preview-tag"><span /> PREVIEW MODE</div>
@@ -85,15 +70,12 @@ export default function PortalLayout({ portal, children }: Props) {
           <div><span className="workspace-header-kicker">{labels[portal]}</span><span className="workspace-header-title">Workspace</span></div>
           <div className="workspace-header-actions"><span className="workspace-demo-user">DEMO ACCOUNT</span><span className="workspace-avatar">V</span></div>
         </header>
-        <div className="workspace-mobile-nav" aria-label="Workspace navigation">
-          {navigation[portal].map((item, index) => portal === 'customer' ? (
-            <Link className={isActive(item.target, index) ? 'mobile-discover-link active' : 'mobile-discover-link'} to={customerPath(item.target)} key={item.target} aria-current={isActive(item.target, index) ? 'page' : undefined}>
-              {item.icon} <span>{item.label}</span>
-            </Link>
-          ) : (
-            <a className={isActive(item.target, index) ? 'active' : ''} href={`#${item.target}`} key={item.target}>{item.icon} <span>{item.label}</span></a>
-          ))}
-        </div>
+        <nav className="workspace-mobile-nav" aria-label="Workspace navigation">
+          {navigation[portal].map((item) => {
+            const active = activeTarget === item.target
+            return <Link className={active ? 'mobile-discover-link active' : 'mobile-discover-link'} to={destination(item.target)} key={item.target} aria-current={active ? 'page' : undefined}>{item.icon} <span>{item.label}</span></Link>
+          })}
+        </nav>
         <main className="workspace-content">{children}</main>
         <footer className="workspace-footer"><span>VYBE · Discover. Explore. Experience. Book.</span><span>Early access concept</span></footer>
       </div>
