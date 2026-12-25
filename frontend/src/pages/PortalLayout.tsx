@@ -42,9 +42,15 @@ export default function PortalLayout({ portal, children }: Props) {
         <div className="workspace-label">{labels[portal]}</div>
         <nav className="workspace-nav" aria-label={labels[portal]}>
           {navigation[portal].map((item, index) => (
-            <a className={index === 0 ? 'workspace-nav-link active' : 'workspace-nav-link'} href={`#${item.target}`} key={item.target}>
-              <span className="workspace-nav-icon" aria-hidden="true">{item.icon}</span><span>{item.label}</span>
-            </a>
+            portal === 'customer' && item.target === 'discover' ? (
+              <Link className="workspace-nav-link" to="/customer/discover" key={item.target}>
+                <span className="workspace-nav-icon" aria-hidden="true">{item.icon}</span><span>{item.label}</span>
+              </Link>
+            ) : (
+              <a className={index === 0 ? 'workspace-nav-link active' : 'workspace-nav-link'} href={`#${item.target}`} key={item.target}>
+                <span className="workspace-nav-icon" aria-hidden="true">{item.icon}</span><span>{item.label}</span>
+              </a>
+            )
           ))}
         </nav>
         <div className="workspace-sidebar-bottom">
@@ -58,7 +64,7 @@ export default function PortalLayout({ portal, children }: Props) {
           <div className="workspace-header-actions"><span className="workspace-demo-user">DEMO ACCOUNT</span><span className="workspace-avatar">V</span></div>
         </header>
         <div className="workspace-mobile-nav" aria-label="Workspace navigation">
-          {navigation[portal].map((item, index) => <a className={index === 0 ? 'active' : ''} href={`#${item.target}`} key={item.target}>{item.icon} <span>{item.label}</span></a>)}
+          {navigation[portal].map((item, index) => portal === 'customer' && item.target === 'discover' ? <Link className="mobile-discover-link" to="/customer/discover" key={item.target}>{item.icon} <span>{item.label}</span></Link> : <a className={index === 0 ? 'active' : ''} href={`#${item.target}`} key={item.target}>{item.icon} <span>{item.label}</span></a>)}
         </div>
         <main className="workspace-content">{children}</main>
         <footer className="workspace-footer"><span>VYBE · Discover. Explore. Experience. Book.</span><span>Early access concept</span></footer>
