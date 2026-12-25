@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import PortalLayout from './PortalLayout'
 import { categories, experiences, type ExperienceCategory } from '../data/experiences'
 
 export default function DiscoveryPage() {
+  const navigate = useNavigate()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<'All' | ExperienceCategory>('All')
   const [sort, setSort] = useState<'recommended' | 'price-low' | 'price-high'>('recommended')
@@ -48,7 +49,7 @@ export default function DiscoveryPage() {
       </section>
 
       <section className="discovery-category-row" aria-label="Filter by category">
-        {categories.map((item) => <button type="button" key={item} onClick={() => setCategory(item)} className={category === item ? 'active' : ''}>{item}</button>)}
+        {categories.map((item) => <button type="button" key={item} onClick={() => item === 'Flights' ? navigate('/customer/flights') : setCategory(item)} className={category === item ? 'active' : ''}>{item}{item === 'Flights' ? ' ↗' : ''}</button>)}
       </section>
 
       <section className="discovery-results">
