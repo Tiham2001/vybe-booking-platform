@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import PortalLayout from './PortalLayout'
 import { createDemoBooking, getBookingDraft } from '../data/booking'
@@ -14,7 +15,7 @@ export default function CheckoutPage() {
 
   if (!draft) return <Navigate to="/customer/discover" replace />
 
-  const confirmBooking = (event: React.FormEvent<HTMLFormElement>) => {
+  const confirmBooking = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!name.trim() || !email.trim() || !phone.trim()) {
       setError('Please complete all contact details.')
