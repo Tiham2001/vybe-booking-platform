@@ -144,3 +144,57 @@
 .portal-module-page-card .portal-primary-link{margin-top:17px}
 .workspace-mobile-nav .mobile-discover-link{background:#11131e;color:#9b9dad}
 .workspace-mobile-nav .mobile-discover-link.active{background:rgba(167,139,250,.15);color:#e7ddff}
+
+
+/* Milestone 4: experience detail and booking preparation */
+.discovery-explore-link{padding:9px 12px;border-radius:6px;background:#a78bfa;color:#171222;font-size:9px;font-weight:700}
+.discovery-explore-link span{margin-left:8px}
+.experience-detail-back{margin-bottom:20px;font-size:10px;color:#b7a1ff}
+.experience-detail-hero{display:grid;grid-template-columns:minmax(220px,.85fr) 1.15fr;gap:30px;align-items:center;margin-bottom:28px}
+.experience-detail-art{min-height:245px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:radial-gradient(ellipse at 50% 100%,#57417f,#191629 60%,#10121c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:25px}
+.experience-detail-art.blue{background:radial-gradient(ellipse at 50% 100%,#245c57,#172b2b 60%,#10151d)}
+.experience-detail-art.pink{background:radial-gradient(ellipse at 50% 100%,#743e66,#2b192e 60%,#14121d)}
+.experience-detail-art.cyan{background:radial-gradient(ellipse at 50% 100%,#236274,#142b3a 60%,#10151d)}
+.experience-detail-art.orange{background:radial-gradient(ellipse at 50% 100%,#80502e,#342319 60%,#15131a)}
+.experience-detail-art.green{background:radial-gradient(ellipse at 50% 100%,#326b4c,#192e26 60%,#10151d)}
+.experience-detail-art span,.experience-detail-art small{font-size:8px;letter-spacing:2px;color:#ded3f8}
+.experience-detail-art strong{font:600 24px 'Space Grotesk',sans-serif;letter-spacing:1px}
+.experience-detail-copy h1{font:600 clamp(31px,4vw,48px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-1.5px;margin:14px 0}
+.experience-detail-copy>p{font-size:12px;line-height:1.8;color:#a0a2b1;max-width:600px}
+.experience-detail-facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;color:#b8b0ca;font-size:9px}
+.experience-booking-panel{padding:24px;margin:20px 0;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#11131e}
+.experience-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.experience-panel-heading h2{font:600 23px 'Space Grotesk',sans-serif;margin:8px 0}
+.experience-panel-heading p{font-size:10px;color:#9294a4;line-height:1.7}
+.experience-venue,.experience-session-pill{padding:9px 12px;border:1px solid rgba(167,139,250,.2);border-radius:7px;color:#d7caff;font-size:9px}
+.experience-date-option{display:grid;gap:6px;margin:22px 0 14px;padding:13px;border-radius:7px;background:#191b29}
+.experience-date-option span{font-size:7px;letter-spacing:1.4px;color:#9294a4}
+.experience-date-option strong{font-size:11px}
+.experience-session-grid{display:flex;flex-wrap:wrap;gap:9px}
+.experience-session-grid button{padding:11px 15px;border:1px solid rgba(255,255,255,.13);border-radius:7px;background:#0d0f18;color:#c6c4d0;font-size:10px}
+.experience-session-grid button.selected{border-color:#a78bfa;background:rgba(167,139,250,.17);color:#eee5ff}
+.experience-continue{margin-top:22px;padding:12px 16px;border:0;border-radius:7px;background:#a78bfa;color:#171222;font-size:10px;font-weight:700}
+.experience-continue:disabled{opacity:.4;cursor:not-allowed}
+.experience-continue span{margin-left:12px}
+.experience-coming-soon{font-size:9px;line-height:1.7;color:#858798;margin:17px 0 0}
+.seat-map-screen{width:70%;margin:22px auto 28px;padding:11px;text-align:center;border:1px solid rgba(180,160,255,.45);border-radius:50% 50% 8px 8px/100% 100% 8px 8px;color:#cfc0ff;font-size:8px;letter-spacing:2px;box-shadow:0 12px 35px rgba(167,139,250,.08)}
+.seat-map-grid{display:grid;gap:8px;justify-content:center}
+.seat-map-row{display:flex;align-items:center;gap:7px}
+.seat-map-row>span{width:12px;color:#858798;font-size:8px}
+.seat-map-row button{width:29px;height:27px;border:1px solid rgba(167,139,250,.4);border-radius:6px;background:rgba(167,139,250,.09);color:#d8ccf5;font-size:8px}
+.seat-map-row button.selected{background:#a78bfa;color:#171222;border-color:#a78bfa}
+.seat-map-row button.unavailable{background:#343541;border-color:#343541;color:#777;cursor:not-allowed}
+.seat-map-legend{display:flex;justify-content:center;gap:18px;margin:19px 0;color:#999baa;font-size:8px}
+.seat-map-legend span{display:flex;align-items:center;gap:6px}
+.seat-map-legend i{width:9px;height:9px;border-radius:3px;background:rgba(167,139,250,.25)}
+.seat-map-legend i.chosen{background:#a78bfa}
+.seat-map-legend i.unavailable{background:#343541}
+.seat-selection-summary{display:flex;justify-content:space-between;gap:15px;margin-top:20px;padding:15px;border:1px solid rgba(255,255,255,.08);border-radius:7px}
+.seat-selection-summary small,.seat-selection-summary strong{display:block}
+.seat-selection-summary small{font-size:7px;letter-spacing:1.2px;color:#858798;margin-bottom:7px}
+.seat-selection-summary strong{font:600 13px 'Space Grotesk',sans-serif;color:#eee9ff}
+.experience-not-found{padding:45px 0}
+.experience-not-found h1{font:600 30px 'Space Grotesk',sans-serif}
+.experience-not-found p{color:#999;font-size:12px}
+.experience-not-found a{color:#c4b3ff;font-size:11px}
+@media(max-width:700px){.experience-detail-hero{grid-template-columns:1fr;gap:20px}.experience-detail-art{min-height:180px}.experience-booking-panel{padding:17px}.experience-panel-heading{flex-direction:column}.seat-map-row{gap:4px}.seat-map-row button{width:27px;height:26px}.seat-selection-summary{flex-direction:column}}
