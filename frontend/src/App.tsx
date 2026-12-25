@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Link, Route, Routes } from 'react-router-dom'
+import PortalPage from './pages/PortalPage'
 
 const categories = [
   { id: 'movies', label: 'Movies', icon: '▣', detail: 'The big screen, your perfect seat', tone: 'violet' },
@@ -14,7 +16,7 @@ const experiences = [
   { type: 'SPORTS', title: 'Get closer to the game', subtitle: 'Find your stand, inspect the pitch view, and pick your spot.', tag: 'STADIUM MODE', art: 'stadium-art' },
 ]
 
-function App() {
+function HomePage() {
   const [activeCategory, setActiveCategory] = useState('movies')
   const [location, setLocation] = useState('Kolkata')
 
@@ -78,8 +80,33 @@ function App() {
         <section className="how-section" id="how-it-works"><div className="section-wrap how-inner"><div><div className="eyebrow">SIMPLE BY DESIGN</div><h2>From discovery<br />to <span>that feeling.</span></h2></div><div className="steps"><div className="step"><b>01</b><div><h3>Discover</h3><p>Find the movie, match, event, or place you love.</p></div></div><div className="step"><b>02</b><div><h3>Explore</h3><p>See the venue, compare seats, and understand your view.</p></div></div><div className="step"><b>03</b><div><h3>Experience</h3><p>Book with confidence. Your next story starts here.</p></div></div></div></div></section>
       </main>
 
+      <section className="portal-access section-wrap" aria-labelledby="portal-access-title">
+        <div className="eyebrow">THE VYBE ECOSYSTEM</div>
+        <div className="section-heading">
+          <div><h2 id="portal-access-title">One platform. Three perspectives.</h2><p className="section-copy">A connected experience for customers, business owners and the people who keep VYBE running.</p></div>
+        </div>
+        <div className="portal-access-grid">
+          <Link className="portal-access-card" to="/customer"><span className="portal-access-number">01 / CUSTOMER</span><strong>Find your next experience</strong><span>Discover, explore and manage your bookings.</span><span className="portal-access-arrow">↗</span></Link>
+          <Link className="portal-access-card" to="/owner"><span className="portal-access-number">02 / BUSINESS</span><strong>Bring your venue to life</strong><span>Manage listings, schedules and experiences.</span><span className="portal-access-arrow">↗</span></Link>
+          <Link className="portal-access-card" to="/admin"><span className="portal-access-number">03 / PLATFORM</span><strong>Operate the VYBE platform</strong><span>Review, manage and oversee the marketplace.</span><span className="portal-access-arrow">↗</span></Link>
+        </div>
+      </section>
+
       <footer className="footer"><a className="brand" href="#"><span className="brand-mark">V</span><span>VYBE<span className="brand-dot">.</span></span></a><span>Discover. Explore. Experience. Book.</span><span>© 2026 VYBE · Early access concept</span></footer>
     </div>
+  )
+}
+
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/customer" element={<PortalPage portal="customer" />} />
+      <Route path="/owner" element={<PortalPage portal="owner" />} />
+      <Route path="/admin" element={<PortalPage portal="admin" />} />
+      <Route path="*" element={<PortalPage portal="not-found" />} />
+    </Routes>
   )
 }
 
