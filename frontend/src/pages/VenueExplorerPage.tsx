@@ -84,7 +84,7 @@ function buildScene(stadium: boolean, zones: Array<{ rows: number; seatsPerRow: 
   return { positions: new Float32Array(positions), colors: new Float32Array(colors) }
 }
 
-function VenueCanvas({ stadium, zones }: { stadium: boolean; zones: Array<{ rows: number; seatsPerRow: number; color: string }> }) {
+export function VenueCanvas({ stadium, zones }: { stadium: boolean; zones: Array<{ rows: number; seatsPerRow: number; color: string }> }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [dragging, setDragging] = useState(false)
   const [webglUnavailable, setWebglUnavailable] = useState(false)
