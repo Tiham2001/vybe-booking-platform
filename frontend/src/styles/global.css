@@ -135,3 +135,12 @@
 .mobile-discover-link{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 11px;border-radius:6px;background:rgba(167,139,250,.15);color:#e7ddff;font-size:9px}
 @media(max-width:1050px){.discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.discovery-heading{align-items:flex-start;flex-direction:column}.discovery-heading h1{font-size:37px}.discovery-location{width:100%}.discovery-controls{align-items:stretch;flex-direction:column}.discovery-sort select{width:100%}.discovery-grid{grid-template-columns:1fr}.discovery-art{height:165px}.discovery-results-heading h2{font-size:22px}}
+
+
+/* Portal module placeholder pages */
+.portal-module-page-card{max-width:720px;padding:30px;border:1px solid rgba(167,139,250,.2);border-radius:10px;background:linear-gradient(145deg,rgba(167,139,250,.08),#11131e 55%)}
+.portal-module-page-card h2{font:600 20px 'Space Grotesk',sans-serif;margin:20px 0 10px;color:#eee9ff}
+.portal-module-page-card p{max-width:560px;color:#a0a2b1;font-size:12px;line-height:1.8}
+.portal-module-page-card .portal-primary-link{margin-top:17px}
+.workspace-mobile-nav .mobile-discover-link{background:#11131e;color:#9b9dad}
+.workspace-mobile-nav .mobile-discover-link.active{background:rgba(167,139,250,.15);color:#e7ddff}
