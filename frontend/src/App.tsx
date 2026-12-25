@@ -11,6 +11,7 @@ import BookingsPage from './pages/BookingsPage'
 import OwnerDashboardPage from './pages/OwnerDashboardPage'
 import OwnerListingsPage from './pages/OwnerListingsPage'
 import OwnerStudioPage from './pages/OwnerStudioPage'
+import VenueExplorerPage from './pages/VenueExplorerPage'
 
 const categories = [
   { id: 'movies', label: 'Movies', icon: '▣', detail: 'The big screen, your perfect seat', tone: 'violet' },
@@ -122,6 +123,7 @@ function App() {
       <Route path="/owner/listings" element={<OwnerListingsPage />} />
       <Route path="/owner/studio" element={<OwnerStudioPage />} />
       <Route path="/customer/experience/flight-1" element={<FlightsPage />} />
+      <Route path="/customer/venue/:experienceId" element={<VenueExplorerPage />} />
       <Route path="/customer/experience/:id" element={<ExperienceDetailPage />} />
       <Route path="/:portal/:section" element={<PortalSectionPage />} />
       <Route path="/admin" element={<PortalPage portal="admin" />} />
