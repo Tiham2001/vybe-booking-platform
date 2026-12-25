@@ -45,11 +45,12 @@ export default function FlightsPage() {
 
   const from = airports.find((airport) => airport.code === origin)
   const to = airports.find((airport) => airport.code === destination)
-  const chosenFlight = demoFlights.find((flight) => flight.id === selectedFlight)
   const passengerCount = adults + children + infants
   const fareMultiplier = fare === 'Flex' ? 1.22 : fare === 'Saver' ? 0.92 : 1
-  const total = chosenFlight ? Math.round(chosenFlight.price * adults * fareMultiplier + chosenFlight.price * children * 0.75 * fareMultiplier + chosenFlight.price * infants * 0.15) : 0
-  const results = useMemo(() => demoFlights.map((flight, index) => ({ ...flight, price: Math.round(flight.price * (cabin === 'Business' ? 2.8 : cabin === 'Premium Economy' ? 1.55 : 1) * (origin === 'CCU' && destination === 'BLR' ? 1 : 1.08) + index * 0) }), [cabin, origin, destination])
+  const results = useMemo(() => demoFlights.map((flight) => ({ ...flight, price: Math.round(flight.price * (cabin === 'Business' ? 2.8 : cabin === 'Premium Economy' ? 1.55 : 1) * (origin === 'CCU' && destination === 'BLR' ? 1 : 1.08)) })), [cabin, origin, destination])
+  const chosenFlight = results.find((flight) => flight.id === selectedFlight)
+  const tripMultiplier = tripType === 'round-trip' ? 2 : 1
+  const total = chosenFlight ? Math.round((chosenFlight.price * adults * fareMultiplier + chosenFlight.price * children * 0.75 * fareMultiplier + chosenFlight.price * infants * 0.15) * tripMultiplier) : 0
 
   const searchFlights = () => {
     if (origin === destination || !departureDate || (tripType === 'round-trip' && (!returnDate || returnDate < departureDate))) return
