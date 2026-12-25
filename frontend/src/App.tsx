@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
 import PortalPage from './pages/PortalPage'
 import DiscoveryPage from './pages/DiscoveryPage'
+import PortalSectionPage from './pages/PortalSectionPage'
 
 const categories = [
   { id: 'movies', label: 'Movies', icon: '▣', detail: 'The big screen, your perfect seat', tone: 'violet' },
@@ -105,6 +106,7 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/customer" element={<PortalPage portal="customer" />} />
       <Route path="/customer/discover" element={<DiscoveryPage />} />
+      <Route path="/:portal/:section" element={<PortalSectionPage />} />
       <Route path="/owner" element={<PortalPage portal="owner" />} />
       <Route path="/admin" element={<PortalPage portal="admin" />} />
       <Route path="*" element={<PortalPage portal="not-found" />} />
