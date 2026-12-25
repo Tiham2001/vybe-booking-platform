@@ -67,7 +67,7 @@ export default function DiscoveryPage() {
                   <div className="discovery-card-title"><span>{item.category}</span><span>★ {item.rating}</span></div>
                   <h3>{item.title}</h3><p>{item.subtitle}</p>
                   <div className="discovery-meta"><span>⌖ {item.location}</span><span>◷ {item.dateLabel}</span></div>
-                  <div className="discovery-card-bottom"><div><small>STARTING FROM</small><strong>₹{item.priceFrom.toLocaleString('en-IN')}</strong></div><button type="button" onClick={() => window.alert('Booking and detailed venue exploration will be introduced in a later milestone.')}>Explore <span>↗</span></button></div>
+                  <div className="discovery-card-bottom"><div><small>STARTING FROM</small><strong>₹{item.priceFrom.toLocaleString('en-IN')}</strong></div><Link className="discovery-explore-link" to={`/customer/experience/${item.id}`}>Explore <span>↗</span></Link></div>
                 </div>
               </article>
             ))}
