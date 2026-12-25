@@ -21,7 +21,7 @@ export default function CheckoutPage() {
       setError('Please complete all contact details.')
       return
     }
-    const booking = createDemoBooking(draft, { name, email, phone })
+    const booking = createDemoBooking({ ...draft, details: [...draft.details, { label: 'Payment method', value: paymentMethod }] }, { name, email, phone })
     navigate(`/customer/ticket/${booking.id}`)
   }
 
