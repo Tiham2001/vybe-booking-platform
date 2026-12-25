@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import PortalLayout from './PortalLayout'
 import { getOwnerListings, saveOwnerListings, type OwnerListing, type OwnerListingStatus } from '../data/owner'
 
@@ -15,7 +15,7 @@ export default function OwnerListingsPage() {
     saveOwnerListings(next)
   }
 
-  const addListing = (event: React.FormEvent<HTMLFormElement>) => {
+  const addListing = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const parsedCapacity = Number(capacity)
     if (!name.trim() || !location.trim() || !Number.isInteger(parsedCapacity) || parsedCapacity < 1) return
