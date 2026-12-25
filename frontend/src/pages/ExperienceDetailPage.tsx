@@ -94,7 +94,8 @@ export default function ExperienceDetailPage() {
       <div className="experience-detail-back"><Link to="/customer/discover">← Back to discovery</Link></div>
       <section className="experience-detail-hero">
         <div className={`experience-detail-art ${experience.accent}`}><span>{experience.category.toUpperCase()}</span><strong>{isCinema ? 'THE BIG SCREEN' : isStadium ? 'FEEL THE GAME' : isDining ? 'YOUR TABLE AWAITS' : isEvent ? 'LIVE THE MOMENT' : isAttraction ? 'A DAY TO EXPLORE' : 'YOUR NEXT EXPERIENCE'}</strong><small>{experience.mode}</small></div>
-        <div className="experience-detail-copy"><span className="portal-eyebrow">{experience.category.toUpperCase()} / EXPERIENCE DETAILS</span><h1>{experience.title}</h1><p>{experience.description}</p><div className="experience-detail-facts"><span>⌖ {experience.location}</span><span>★ {experience.rating} demo rating</span><span>FROM ₹{experience.priceFrom.toLocaleString('en-IN')}</span></div></div>
+        <div className="experience-detail-copy"><span className="portal-eyebrow">{experience.category.toUpperCase()} / EXPERIENCE DETAILS</span><h1>{experience.title}</h1><p>{experience.description}</p><div className="experience-detail-facts"><span>⌖ {experience.location}</span><span>★ {experience.rating} demo rating</span><span>FROM ₹{experience.priceFrom.toLocaleString('en-IN')}</span></div>
+          {(isCinema || isStadium) && <Link className="venue-explore-link" to={`/customer/venue/${experience.id}`}>Explore this venue in 3D <span>↗</span></Link>}</div>
       </section>
 
       {(isCinema || isStadium) && <section className="experience-booking-panel">
