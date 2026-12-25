@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import PortalLayout from './PortalLayout'
 import { getStudioLayout, saveStudioLayout, type StudioLayout, type StudioZone } from '../data/owner'
 
@@ -43,7 +43,7 @@ export default function OwnerStudioPage() {
           <div className="studio-canvas">
             <div className="studio-stage">{layout.stageLabel || 'STAGE'}</div>
             <div className="studio-zone-stack">
-              {layout.zones.map((zone) => <button type="button" key={zone.id} onClick={() => setActiveZone(zone.id)} className={activeZone === zone.id ? 'studio-zone active' : 'studio-zone'} style={{ '--zone-color': zone.color } as React.CSSProperties}>
+              {layout.zones.map((zone) => <button type="button" key={zone.id} onClick={() => setActiveZone(zone.id)} className={activeZone === zone.id ? 'studio-zone active' : 'studio-zone'} style={{ '--zone-color': zone.color } as CSSProperties}>
                 <span className="studio-zone-heading"><strong>{zone.name}</strong><small>{zone.rows * zone.seatsPerRow} seats</small></span>
                 <span className="studio-seat-grid">{Array.from({ length: zone.rows * zone.seatsPerRow }, (_, index) => <i key={index} />)}</span>
               </button>)}
