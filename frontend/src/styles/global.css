@@ -223,3 +223,66 @@
 .category-review-list span{font-size:9px;color:#858798}
 .category-review-list strong{font-size:10px;color:#e7e0f8;text-align:right}
 @media(max-width:700px){.category-choice-grid{grid-template-columns:1fr}.category-form-grid{grid-template-columns:1fr}.category-review-list>div{align-items:flex-start}.quantity-control{align-items:flex-start;flex-direction:column}}
+
+
+/* Milestone 6: dedicated flight search and selection */
+.flight-page{max-width:1120px;margin:0 auto}
+.flight-heading{margin:8px 0 27px}
+.flight-heading h1{font:600 clamp(37px,5vw,58px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-2.2px;margin:13px 0}
+.flight-heading h1 span{color:#b7a1ff}
+.flight-heading p{font-size:12px;color:#9b9dad;line-height:1.7}
+.flight-search-panel,.flight-fare-panel,.flight-summary-panel{padding:23px;margin:18px 0;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#11131e}
+.flight-trip-toggle{display:flex;gap:7px;margin-bottom:20px}
+.flight-trip-toggle button{padding:9px 15px;border:1px solid rgba(255,255,255,.12);border-radius:6px;background:#0d0f18;color:#aaaaba;font-size:10px}
+.flight-trip-toggle button.active{border-color:#a78bfa;background:rgba(167,139,250,.16);color:#eee5ff}
+.flight-route-grid{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:12px;align-items:center}
+.flight-route-grid label,.flight-details-grid label{display:grid;gap:8px;color:#aaaaba;font-size:8px;letter-spacing:1.2px}
+.flight-route-grid select,.flight-details-grid input,.flight-details-grid select,.flight-seat-select select{width:100%;min-height:43px;padding:10px 12px;border:1px solid rgba(255,255,255,.13);border-radius:7px;background:#0d0f18;color:#eeeaf7;font:inherit;font-size:11px;color-scheme:dark}
+.flight-route-grid label small{min-height:24px;font-size:8px;letter-spacing:0;color:#77798b;line-height:1.5}
+.flight-swap{width:36px;height:36px;margin-top:13px;border:1px solid rgba(167,139,250,.35);border-radius:50%;background:rgba(167,139,250,.1);color:#d8c9ff;font-size:19px}
+.flight-details-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:19px}
+.flight-details-grid.one-way{grid-template-columns:repeat(4,minmax(0,1fr))}
+.flight-counter{height:43px;display:flex;align-items:center;justify-content:space-between;padding:0 9px;border:1px solid rgba(255,255,255,.13);border-radius:7px;background:#0d0f18}
+.flight-counter button{width:24px;height:24px;border:1px solid rgba(167,139,250,.3);border-radius:5px;background:rgba(167,139,250,.1);color:#e8ddff}
+.flight-counter button:disabled{opacity:.3;cursor:not-allowed}
+.flight-counter strong{font-size:11px;color:#f2edff}
+.flight-validation{margin:12px 0 0;color:#ff9b9b;font-size:9px}
+.flight-search-button{margin-top:21px}
+.flight-demo-note{margin:14px 0 0;color:#77798b;font-size:8px;line-height:1.6}
+.flight-results-section{margin-top:35px}
+.flight-results-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:17px}
+.flight-results-heading h2{font:600 27px 'Space Grotesk',sans-serif;margin:8px 0}
+.flight-results-heading h2 span{color:#b7a1ff}
+.flight-results-heading p{font-size:9px;color:#9294a4}
+.flight-result-count{font-size:8px;letter-spacing:1.2px;color:#aaaaba}
+.flight-results-list{display:grid;gap:10px}
+.flight-result-card{display:grid;grid-template-columns:38px minmax(95px,1fr) 65px minmax(85px,1fr) 65px minmax(95px,1fr) auto;gap:13px;align-items:center;padding:16px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:#11131e}
+.flight-result-card.selected{border-color:#a78bfa;background:rgba(167,139,250,.08)}
+.flight-airline-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#302541;color:#e5d9ff;font:600 16px 'Space Grotesk',sans-serif}
+.flight-airline-mark.blue{background:#1d3447;color:#b9e2ff}.flight-airline-mark.pink{background:#42243b;color:#ffd5ed}.flight-airline-mark.orange{background:#463020;color:#ffdfc1}
+.flight-airline strong,.flight-airline small,.flight-time strong,.flight-time small,.flight-price small,.flight-price strong{display:block}
+.flight-airline strong{font-size:10px}.flight-airline small,.flight-time small{margin-top:5px;color:#858798;font-size:8px}
+.flight-time strong{font:600 16px 'Space Grotesk',sans-serif}
+.flight-duration{text-align:center}
+.flight-duration small{display:block;color:#9294a4;font-size:7px}
+.flight-duration span{display:block;height:1px;margin:6px 0;background:linear-gradient(90deg,#a78bfa,rgba(167,139,250,.15))}
+.flight-price small{font-size:6px;letter-spacing:1px;color:#858798}
+.flight-price strong{margin-top:5px;font:600 15px 'Space Grotesk',sans-serif;color:#e7ddff}
+.flight-select-button{padding:9px 11px;border:1px solid rgba(167,139,250,.4);border-radius:6px;background:rgba(167,139,250,.13);color:#e7ddff;font-size:8px;font-weight:700}
+.flight-result-card.selected .flight-select-button{background:#a78bfa;color:#171222}
+.flight-fare-panel{margin-top:15px}
+.flight-fare-panel h3,.flight-summary-panel h2{font:600 21px 'Space Grotesk',sans-serif;margin:9px 0}
+.flight-fare-panel>div:first-child p{font-size:9px;color:#9294a4}
+.flight-fare-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:19px 0}
+.flight-fare-options button{display:grid;gap:8px;text-align:left;padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#0d0f18;color:#eeeaf7}
+.flight-fare-options button.selected{border-color:#a78bfa;background:rgba(167,139,250,.12)}
+.flight-fare-options strong{font-size:10px}.flight-fare-options small{font-size:8px;color:#858798}.flight-fare-options b{font:600 16px 'Space Grotesk',sans-serif;color:#d8c9ff}
+.flight-seat-select{display:grid;gap:8px;max-width:340px;color:#aaaaba;font-size:8px;letter-spacing:1px}
+.flight-total-row{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:20px;padding-top:17px;border-top:1px solid rgba(255,255,255,.08)}
+.flight-total-row small,.flight-total-row strong{display:block}
+.flight-total-row small{font-size:7px;letter-spacing:1.2px;color:#858798;margin-bottom:6px}
+.flight-total-row strong{font:600 21px 'Space Grotesk',sans-serif;color:#eee9ff}
+.flight-summary-panel{margin-top:17px}
+.flight-not-booked{padding:8px 11px;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:#c4c4d0;font-size:9px}
+@media(max-width:900px){.flight-details-grid,.flight-details-grid.one-way{grid-template-columns:repeat(3,minmax(0,1fr))}.flight-result-card{grid-template-columns:34px minmax(90px,1fr) 58px minmax(75px,1fr) 58px minmax(85px,1fr);gap:9px}.flight-select-button{grid-column:2/-1;justify-self:end}}
+@media(max-width:650px){.flight-search-panel,.flight-fare-panel,.flight-summary-panel{padding:16px}.flight-route-grid{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:6px}.flight-route-grid select{font-size:9px;padding:9px 6px}.flight-route-grid label small{font-size:7px}.flight-swap{width:30px;height:30px}.flight-details-grid,.flight-details-grid.one-way{grid-template-columns:repeat(2,minmax(0,1fr))}.flight-results-heading{align-items:flex-start;flex-direction:column}.flight-result-card{grid-template-columns:32px 1fr 1fr;gap:11px}.flight-airline{grid-column:2/-1}.flight-time,.flight-duration,.flight-price{grid-row:2}.flight-duration{grid-column:2}.flight-price{grid-column:3}.flight-select-button{grid-column:1/-1;width:100%}.flight-fare-options{grid-template-columns:1fr}.flight-total-row{align-items:flex-start;flex-direction:column}.flight-total-row .experience-continue{width:100%}}
