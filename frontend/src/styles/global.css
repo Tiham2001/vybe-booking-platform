@@ -74,3 +74,64 @@
 .workspace-mobile-nav{display:none}
 @media(max-width:1050px){.workspace-shell{grid-template-columns:205px minmax(0,1fr)}.workspace-welcome{align-items:flex-start;flex-direction:column}.workspace-preview-note{max-width:100%}.workspace-content .portal-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.workspace-shell{display:block}.workspace-sidebar{display:none}.workspace-header{height:64px;padding:0 5%}.workspace-content{width:90%;padding:39px 0 60px}.workspace-mobile-nav{display:flex;gap:7px;overflow-x:auto;padding:11px 5%;border-bottom:1px solid rgba(255,255,255,.07);scrollbar-width:none}.workspace-mobile-nav::-webkit-scrollbar{display:none}.workspace-mobile-nav a{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 11px;border-radius:6px;background:#11131e;color:#9b9dad;font-size:9px}.workspace-mobile-nav a.active{background:rgba(167,139,250,.15);color:#e7ddff}.workspace-mobile-nav a:first-letter{color:#c4b3ff}.workspace-welcome h1{font-size:35px;letter-spacing:-1.3px}.workspace-stats{grid-template-columns:1fr;gap:8px;margin-bottom:42px}.workspace-stat{padding:15px}.workspace-content .portal-module-grid{grid-template-columns:1fr}.workspace-section-heading h2{font-size:22px}.workspace-footer{padding:18px 5%;gap:9px;flex-wrap:wrap}}
+
+
+/* Milestone 3: customer discovery marketplace */
+.discovery-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:32px}
+.discovery-heading h1{font:600 clamp(34px,4.5vw,53px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-2px;margin:16px 0 12px}
+.discovery-heading h1 span{color:#b7a1ff}
+.discovery-heading p{max-width:570px;color:#9b9dad;font-size:12px;line-height:1.8;margin:0}
+.discovery-location{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#11131e;flex:none}
+.discovery-location>span{font-size:22px;color:#c4b3ff}
+.discovery-location small,.discovery-location strong{display:block}
+.discovery-location small{font-size:7px;letter-spacing:1.2px;color:#898b9b;margin-bottom:5px}
+.discovery-location strong{font-size:11px}
+.discovery-controls{display:flex;gap:13px;align-items:center;margin-bottom:17px}
+.discovery-search{height:49px;display:flex;align-items:center;gap:12px;flex:1;padding:0 15px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:#11131e}
+.discovery-search>span{font-size:23px;color:#b7a1ff}
+.discovery-search input{width:100%;border:0;outline:0;background:transparent;color:#f5f5fa;font:inherit;font-size:11px}
+.discovery-search input::placeholder{color:#77798b}
+.discovery-search button{border:0;background:transparent;color:#aaa;font-size:20px}
+.discovery-sort{display:grid;gap:5px;color:#858798;font-size:7px;letter-spacing:1.2px}
+.discovery-sort select{min-width:175px;padding:10px 12px;border:1px solid rgba(255,255,255,.12);border-radius:7px;background:#11131e;color:#e8e8ef;font:inherit;font-size:10px}
+.discovery-category-row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 22px;scrollbar-width:none}
+.discovery-category-row::-webkit-scrollbar{display:none}
+.discovery-category-row button{white-space:nowrap;padding:9px 14px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:#11131e;color:#a1a3b2;font-size:9px}
+.discovery-category-row button.active{border-color:#a78bfa;background:rgba(167,139,250,.16);color:#e6dcff}
+.discovery-results-heading{display:flex;align-items:flex-end;justify-content:space-between;margin:13px 0 19px}
+.discovery-results-heading h2{font:600 25px 'Space Grotesk',sans-serif;margin:7px 0 0}
+.discovery-results-heading>span{font-size:8px;letter-spacing:1.2px;color:#858798}
+.discovery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.discovery-card{overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:#11131e;min-width:0}
+.discovery-art{height:150px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 100%,#57417f,#191629 60%,#10121c)}
+.discovery-art.blue{background:radial-gradient(ellipse at 50% 100%,#245c57,#172b2b 60%,#10151d)}
+.discovery-art.pink{background:radial-gradient(ellipse at 50% 100%,#743e66,#2b192e 60%,#14121d)}
+.discovery-art.cyan{background:radial-gradient(ellipse at 50% 100%,#236274,#142b3a 60%,#10151d)}
+.discovery-art.orange{background:radial-gradient(ellipse at 50% 100%,#80502e,#342319 60%,#15131a)}
+.discovery-art.green{background:radial-gradient(ellipse at 50% 100%,#326b4c,#192e26 60%,#10151d)}
+.discovery-art-category{position:absolute;top:14px;left:15px;font-size:7px;letter-spacing:1.7px;color:#e0d5ff}
+.discovery-art-orbit{position:absolute;width:68%;height:80%;border:1px solid rgba(230,215,255,.3);border-radius:50%;transform:perspective(150px) rotateX(60deg);top:39%}
+.discovery-art-orbit.orbit-two{width:48%;top:49%;border-color:rgba(230,215,255,.2)}
+.discovery-art-symbol{font-size:49px;color:rgba(245,237,255,.86);text-shadow:0 0 35px rgba(190,160,255,.5)}
+.discovery-art-mode{position:absolute;bottom:13px;right:14px;font-size:6px;letter-spacing:1.1px;color:#ded3f8}
+.discovery-card-body{padding:16px}
+.discovery-card-title{display:flex;justify-content:space-between;color:#b9a5f7;font-size:8px;letter-spacing:.8px}
+.discovery-card-title span:last-child{color:#b9b4c7}
+.discovery-card h3{font:600 17px 'Space Grotesk',sans-serif;margin:10px 0 5px}
+.discovery-card-body>p{font-size:9px;color:#9b9dad;margin:0 0 14px}
+.discovery-meta{display:grid;gap:7px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);color:#858798;font-size:8px}
+.discovery-card-bottom{display:flex;justify-content:space-between;align-items:flex-end;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+.discovery-card-bottom small,.discovery-card-bottom strong{display:block}
+.discovery-card-bottom small{font-size:6px;letter-spacing:1.2px;color:#858798;margin-bottom:5px}
+.discovery-card-bottom strong{font:600 17px 'Space Grotesk',sans-serif;color:#f1ecff}
+.discovery-card-bottom button,.discovery-empty button{padding:9px 12px;border:0;border-radius:6px;background:#a78bfa;color:#171222;font-size:9px;font-weight:700}
+.discovery-card-bottom button span{margin-left:8px}
+.discovery-demo-disclaimer{margin:24px 0 0;color:#737586;font-size:8px;line-height:1.6}
+.discovery-back{margin-top:17px;font-size:9px;color:#b7a1ff}
+.discovery-empty{text-align:center;padding:65px 20px;border:1px dashed rgba(255,255,255,.14);border-radius:9px;background:rgba(255,255,255,.02)}
+.discovery-empty>span{font-size:28px;color:#b7a1ff}
+.discovery-empty h3{font:600 18px 'Space Grotesk',sans-serif;margin:12px 0 6px}
+.discovery-empty p{font-size:10px;color:#9294a4;margin:0 0 16px}
+.mobile-discover-link{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 11px;border-radius:6px;background:rgba(167,139,250,.15);color:#e7ddff;font-size:9px}
+@media(max-width:1050px){.discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.discovery-heading{align-items:flex-start;flex-direction:column}.discovery-heading h1{font-size:37px}.discovery-location{width:100%}.discovery-controls{align-items:stretch;flex-direction:column}.discovery-sort select{width:100%}.discovery-grid{grid-template-columns:1fr}.discovery-art{height:165px}.discovery-results-heading h2{font-size:22px}}
