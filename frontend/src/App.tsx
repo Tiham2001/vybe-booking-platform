@@ -124,7 +124,6 @@ function App() {
       <Route path="/customer/experience/flight-1" element={<FlightsPage />} />
       <Route path="/customer/experience/:id" element={<ExperienceDetailPage />} />
       <Route path="/:portal/:section" element={<PortalSectionPage />} />
-      <Route path="/owner" element={<PortalPage portal="owner" />} />
       <Route path="/admin" element={<PortalPage portal="admin" />} />
       <Route path="*" element={<PortalPage portal="not-found" />} />
     </Routes>
