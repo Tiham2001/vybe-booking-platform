@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import PortalLayout from './PortalLayout'
 import { experiences } from '../data/experiences'
 import { getStudioLayout } from '../data/owner'
+import { saveBookingDraft } from '../data/booking'
 
 type Vec3 = [number, number, number]
 type Box = { x: number; y: number; z: number; w: number; h: number; d: number; color: [number, number, number] }
@@ -149,21 +150,73 @@ export function VenueCanvas({ stadium, zones }: { stadium: boolean; zones: Array
   return <div className="venue-canvas-wrap">{webglUnavailable && <div className="venue-webgl-fallback">This device or browser could not start WebGL. Try an updated browser with hardware acceleration enabled.</div>}<canvas ref={canvasRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => setDragging(false)} onPointerCancel={() => setDragging(false)} onWheel={(event) => { camera.current.distance = Math.max(9, Math.min(30, camera.current.distance + event.deltaY * 0.018)) }} aria-label={stadium ? 'Interactive 3D stadium model' : 'Interactive 3D cinema auditorium model'} /><div className="venue-canvas-hint">DRAG TO ROTATE · SCROLL TO ZOOM</div></div>
 }
 
+
 export default function VenueExplorerPage() {
   const { experienceId } = useParams<{ experienceId: string }>()
+  const navigate = useNavigate()
   const experience = experiences.find(item => item.id === experienceId)
   const stadium = experience?.experienceType === 'stadium'
   const savedLayout = getStudioLayout()
   const zones = savedLayout.zones.length ? savedLayout.zones : [{ rows: 4, seatsPerRow: 12, color: '#a78bfa' }]
+  const sessions = experience?.id === 'sport-1' ? ['7:30 PM'] : ['10:15 AM', '1:30 PM', '4:45 PM', '8:00 PM']
+  const [session, setSession] = useState(sessions[0])
+  const [activeSection, setActiveSection] = useState(stadium ? 'North Stand' : (zones[0]?.name ?? 'Premium'))
+  const [selectedSeats, setSelectedSeats] = useState<string[]>([])
+  const rows = stadium ? ['A', 'B', 'C', 'D', 'E', 'F'] : ['A', 'B', 'C', 'D', 'E', 'F']
+  const columns = Array.from({ length: stadium ? 10 : 8 }, (_, index) => index + 1)
+  const sections = stadium ? ['North Stand', 'South Stand', 'East Stand', 'West Stand'] : zones.map(zone => zone.name)
+  const unavailable = new Set(['A3', 'A4', 'B6', 'C2', 'D7', 'E4', 'F1'])
+  const sectionPrefix = activeSection.replace(/[^A-Z]/gi, '').slice(0, 2).toUpperCase() || 'A'
+  const seatId = (row: string, column: number) => stadium ? `${sectionPrefix}-${row}${column}` : `${row}${column}`
+  const isUnavailable = (row: string, column: number) => unavailable.has(`${row}${column}`) || (stadium && (row === 'A' && column === 2))
+  const toggleSeat = (id: string) => setSelectedSeats(current => current.includes(id) ? current.filter(seat => seat !== id) : current.length >= 8 ? current : [...current, id])
+  const total = selectedSeats.length * (experience?.priceFrom ?? 0)
+
   if (!experience || (experience.experienceType !== 'cinema' && experience.experienceType !== 'stadium')) {
     return <PortalLayout portal="customer"><section className="venue-explorer-page"><h1>3D venue preview unavailable</h1><p>This experience does not have a cinema or stadium scene in this milestone.</p><Link to="/customer/discover">Back to discovery</Link></section></PortalLayout>
   }
+
+  const proceedToCheckout = () => {
+    if (!selectedSeats.length) return
+    saveBookingDraft({
+      category: experience.category,
+      title: experience.title,
+      venue: experience.venueName,
+      schedule: `${experience.dateLabel} · ${session}`,
+      details: [
+        { label: stadium ? 'Stand' : 'Seating zone', value: activeSection },
+        { label: 'Selected seats', value: selectedSeats.slice().sort().join(', ') },
+        { label: 'Selection mode', value: '3D venue explorer + interactive seat map' },
+      ],
+      total,
+      currency: 'INR',
+    })
+    navigate('/customer/checkout')
+  }
+
   return <PortalLayout portal="customer">
     <section className="venue-explorer-page">
-      <div className="venue-explorer-top"><div><span className="portal-eyebrow">VYBE IMMERSIVE / MILESTONE 09</span><h1>Step inside <span>{stadium ? 'the stadium.' : 'the auditorium.'}</span></h1><p>{experience.venueName} · Interactive conceptual 3D model</p></div><Link className="venue-back-link" to={`/customer/experience/${experience.id}`}>← Back to booking</Link></div>
-      <div className="venue-explorer-stage"><div className="venue-scene-toolbar"><span>{stadium ? 'STADIUM EXPLORER' : 'CINEMA EXPLORER'}</span><span className="venue-scene-status">LIVE 3D PREVIEW</span></div><VenueCanvas stadium={stadium} zones={zones} /><div className="venue-scene-footer"><span>Concept geometry · Not a surveyed venue</span><span>Camera: orbit</span></div></div>
-      <div className="venue-explorer-details"><div><span className="portal-eyebrow">WHAT YOU'RE SEEING</span><h2>{stadium ? 'Pitch, tiers and stands' : 'Screen, stage and seating zones'}</h2><p>{stadium ? 'Explore the field and surrounding seating tiers from different angles. The current geometry is illustrative and is not a verified representation of Eden Gardens.' : 'Explore a conceptual auditorium with a front screen and tiered seating zones. Zone counts are based on the saved Studio layout; this is not a calibrated view from a real seat.'}</p></div><div className="venue-explorer-facts"><span><strong>{stadium ? '4' : zones.length}</strong><small>{stadium ? 'stand directions' : 'saved zones'}</small></span><span><strong>{stadium ? '360°' : 'Orbit'}</strong><small>camera control</small></span><span><strong>Demo</strong><small>geometry status</small></span></div></div>
-      <div className="venue-explorer-actions"><Link to={`/customer/experience/${experience.id}`} className="experience-continue">Continue to booking <span>→</span></Link><p>Real-world venue scans, owner-uploaded models, selectable 3D seats and verified view-from-seat previews are planned for later milestones.</p></div>
+      <div className="venue-explorer-top"><div><span className="portal-eyebrow">VYBE IMMERSIVE / MILESTONE 10</span><h1>Explore. Choose. <span>Make it yours.</span></h1><p>{experience.venueName} · Interactive conceptual 3D model</p></div><Link className="venue-back-link" to={`/customer/experience/${experience.id}`}>← Back to booking</Link></div>
+      <div className="venue-explorer-stage"><div className="venue-scene-toolbar"><span>{stadium ? 'STADIUM EXPLORER' : 'CINEMA EXPLORER'}</span><span className="venue-scene-status">LIVE 3D PREVIEW</span></div><VenueCanvas stadium={stadium} zones={zones} /><div className="venue-scene-footer"><span>Concept geometry · Not a surveyed venue</span><span>Drag to orbit · Scroll to zoom</span></div></div>
+      <section className="venue-seat-booking">
+        <div className="venue-seat-heading"><div><span className="portal-eyebrow">INTERACTIVE SEAT SELECTION</span><h2>Choose your spot</h2><p>Explore the conceptual venue above, then select seats below. Availability and prices are simulated.</p></div><span className="venue-demo-pill">DEMO INVENTORY</span></div>
+        <div className="venue-seat-session"><label>Session / showtime<select value={session} onChange={event => { setSession(event.target.value); setSelectedSeats([]) }}>{sessions.map(item => <option key={item}>{item}</option>)}</select></label><div><small>PRICE PER SEAT</small><strong>₹{experience.priceFrom.toLocaleString('en-IN')}</strong></div></div>
+        <div className="venue-section-picker"><span>{stadium ? 'SELECT A STAND' : 'SELECT A SEATING ZONE'}</span><div>{sections.map(section => <button type="button" key={section} className={activeSection === section ? 'active' : ''} onClick={() => { setActiveSection(section); setSelectedSeats([]) }}>{section}</button>)}</div></div>
+        <div className="venue-seat-map">
+          <div className="venue-seat-map-stage">{stadium ? 'FIELD / PITCH' : 'SCREEN'}</div>
+          <div className="venue-seat-grid">{rows.map(row => <div className="venue-seat-row" key={row}><span>{row}</span>{columns.map(column => {
+            const id = seatId(row, column)
+            const blocked = isUnavailable(row, column)
+            const chosen = selectedSeats.includes(id)
+            return <button type="button" key={id} title={blocked ? `${id} unavailable (demo)` : `Select ${id}`} aria-label={`${id}${blocked ? ' unavailable' : chosen ? ' selected' : ' available'}`} disabled={blocked} className={blocked ? 'blocked' : chosen ? 'chosen' : ''} onClick={() => toggleSeat(id)}>{column}</button>
+          })}</div>)}</div>
+          <div className="venue-seat-legend"><span><i className="free" />Available</span><span><i className="picked" />Selected</span><span><i className="blocked" />Unavailable</span></div>
+        </div>
+        <div className="venue-seat-summary"><div><small>SELECTED ({selectedSeats.length}/8 MAX)</small><strong>{selectedSeats.length ? selectedSeats.slice().sort().join(', ') : 'Choose one or more seats'}</strong></div><div><small>DEMO TOTAL</small><strong>₹{total.toLocaleString('en-IN')}</strong></div></div>
+        <button type="button" className="experience-continue venue-seat-continue" disabled={!selectedSeats.length} onClick={proceedToCheckout}>Continue to checkout <span>→</span></button>
+        <p className="venue-seat-disclaimer">This selection is a local demonstration only. It does not reserve inventory or guarantee availability. The 3D model is illustrative, not a verified seat-view representation.</p>
+      </section>
+      <div className="venue-explorer-details"><div><span className="portal-eyebrow">WHAT YOU'RE SEEING</span><h2>{stadium ? 'Pitch, tiers and stands' : 'Screen, stage and seating zones'}</h2><p>{stadium ? 'Explore the field and surrounding seating tiers from different angles. The geometry is illustrative and is not a verified representation of the real venue.' : 'Explore a conceptual auditorium with a front screen and seating zones. Zone counts are based on the saved Studio layout; this is not a calibrated view from a real seat.'}</p></div><div className="venue-explorer-facts"><span><strong>{stadium ? '4' : zones.length}</strong><small>{stadium ? 'stand choices' : 'saved zones'}</small></span><span><strong>Orbit</strong><small>camera control</small></span><span><strong>Demo</strong><small>inventory status</small></span></div></div>
     </section>
   </PortalLayout>
 }
