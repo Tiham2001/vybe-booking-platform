@@ -73,7 +73,7 @@ function buildScene(stadium: boolean, zones: Array<{ rows: number; seatsPerRow: 
     // A clearly identifiable interactive sample block sits on the near-side stand.
     for (let row = 0; row < 6; row++) for (let col = 0; col < 10; col++) {
       const id = `${sectionPrefix}-${String.fromCharCode(65 + row)}${col + 1}`
-      const x = -2.79 + col * 0.62, y = 0.34 + row * 0.22, z = -5.2
+      const x = -2.79 + col * 0.62, y = 0.34 + row * 0.22, z = 5.2
       const blocked = unavailable.has(id)
       const color: [number, number, number] = blocked ? [0.28, 0.30, 0.37] : selected.has(id) ? [0.22, 0.78, 0.55] : [0.58, 0.66, 0.88]
       add({ x, y, z, w: 0.42, h: 0.2, d: 0.38, color })
