@@ -215,8 +215,8 @@ export default function VenueExplorerPage() {
   const columns = Array.from({ length: stadium ? 10 : 8 }, (_, index) => index + 1)
   const sections = stadium ? ['North Stand', 'South Stand', 'East Stand', 'West Stand'] : zones.map(zone => zone.name)
   const unavailable = new Set(['A3', 'A4', 'B6', 'C2', 'D7', 'E4', 'F1'])
-  const unavailableSeatIds = stadium ? [...unavailable].map(id => `${sectionPrefix}-${id}`).concat(`${sectionPrefix}-A2`) : [...unavailable]
   const sectionPrefix = activeSection.replace(/[^A-Z]/gi, '').slice(0, 2).toUpperCase() || 'A'
+  const unavailableSeatIds = useMemo(() => stadium ? [...unavailable].map(id => `${sectionPrefix}-${id}`).concat(`${sectionPrefix}-A2`) : [...unavailable], [stadium, sectionPrefix])
   const seatId = (row: string, column: number) => stadium ? `${sectionPrefix}-${row}${column}` : `${row}${column}`
   const isUnavailable = (row: string, column: number) => unavailable.has(`${row}${column}`) || (stadium && (row === 'A' && column === 2))
   const toggleSeat = (id: string) => setSelectedSeats(current => current.includes(id) ? current.filter(seat => seat !== id) : current.length >= 8 ? current : [...current, id])
