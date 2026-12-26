@@ -530,3 +530,12 @@
 .venue-seat-continue{width:100%;margin-top:14px}
 .venue-seat-disclaimer{margin:12px 0 0;color:#85899b;font-size:8px;line-height:1.7}
 @media(max-width:600px){.venue-seat-booking{padding:15px}.venue-seat-heading{flex-direction:column}.venue-seat-session{align-items:flex-start;flex-direction:column}.venue-seat-summary{flex-direction:column}.venue-seat-summary>div:last-child{text-align:left}.venue-seat-row button{width:25px;height:25px}.venue-seat-map{padding:16px 6px}}
+
+
+/* Milestone 11 · Direct 3D seat interaction */
+.venue-3d-seat-legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid rgba(255,255,255,.06);color:#a3a6b7;font-size:8px}
+.venue-3d-seat-legend span{display:flex;align-items:center;gap:7px}
+.venue-3d-seat-legend i{width:9px;height:9px;border-radius:3px;background:#a88bf0;box-shadow:0 0 8px rgba(168,139,240,.18)}
+.venue-3d-seat-legend i.selected{background:#38c98d;box-shadow:0 0 8px rgba(56,201,141,.25)}
+.venue-3d-seat-legend i.unavailable{background:#555967;box-shadow:none}
+@media(max-width:520px){.venue-3d-seat-legend{gap:12px}}
