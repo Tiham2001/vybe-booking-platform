@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import PortalLayout from './PortalLayout'
 import { experiences } from '../data/experiences'
@@ -156,8 +156,8 @@ export default function VenueExplorerPage() {
   const navigate = useNavigate()
   const experience = experiences.find(item => item.id === experienceId)
   const stadium = experience?.experienceType === 'stadium'
-  const savedLayout = getStudioLayout()
-  const zones = savedLayout.zones.length ? savedLayout.zones : [{ rows: 4, seatsPerRow: 12, color: '#a78bfa' }]
+  const savedLayout = useMemo(() => getStudioLayout(), [])
+  const zones = useMemo(() => savedLayout.zones.length ? savedLayout.zones : [{ rows: 4, seatsPerRow: 12, color: '#a78bfa' }], [savedLayout])
   const sessions = experience?.id === 'sport-1' ? ['7:30 PM'] : ['10:15 AM', '1:30 PM', '4:45 PM', '8:00 PM']
   const [session, setSession] = useState(sessions[0])
   const [activeSection, setActiveSection] = useState(stadium ? 'North Stand' : (zones[0]?.name ?? 'Premium'))
