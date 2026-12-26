@@ -498,3 +498,35 @@
 .studio-3d-preview .venue-canvas-wrap{height:430px;border:1px solid rgba(255,255,255,.06);border-radius:7px;overflow:hidden}
 .studio-3d-preview-disclaimer{margin:11px 0 0;color:#85899b;font-size:8px;line-height:1.7}
 @media(max-width:650px){.studio-3d-preview{padding:12px}.studio-3d-preview-heading{flex-direction:column}.studio-3d-preview .venue-canvas-wrap{height:330px}}
+
+
+/* Milestone 10 · 3D-assisted seat selection */
+.venue-seat-booking{margin-top:20px;padding:22px;border:1px solid rgba(167,139,250,.2);border-radius:11px;background:linear-gradient(145deg,rgba(24,27,45,.96),rgba(12,15,26,.98))}
+.venue-seat-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.venue-seat-heading h2{font:600 24px 'Space Grotesk';margin:8px 0}
+.venue-seat-heading p{font-size:10px;line-height:1.7;color:#9698aa;margin:0}
+.venue-demo-pill{padding:7px 9px;border:1px solid rgba(143,224,189,.2);border-radius:5px;color:#8fe0bd;font-size:8px;letter-spacing:.8px;white-space:nowrap}
+.venue-seat-session{display:flex;align-items:flex-end;gap:25px;margin:22px 0;padding:15px 0;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+.venue-seat-session label{display:grid;gap:7px;color:#a8a9b7;font-size:9px}
+.venue-seat-session select{min-width:180px;padding:10px 12px;border:1px solid rgba(255,255,255,.13);border-radius:6px;background:#0c0e17;color:#f3f1fa;font:inherit}
+.venue-seat-session>div{display:grid;gap:6px}.venue-seat-session small,.venue-seat-summary small{font-size:8px;letter-spacing:.8px;color:#8d90a2}.venue-seat-session strong{font:600 16px 'Space Grotesk';color:#d9cefa}
+.venue-section-picker>span{font-size:8px;letter-spacing:1px;color:#9294a4}
+.venue-section-picker>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.venue-section-picker button{padding:9px 12px;border:1px solid rgba(255,255,255,.12);border-radius:6px;background:#111522;color:#b9bac8;font-size:9px}
+.venue-section-picker button.active{border-color:#a78bfa;background:rgba(167,139,250,.14);color:#e0d7ff}
+.venue-seat-map{margin:20px 0;padding:20px 14px;border:1px solid rgba(255,255,255,.07);border-radius:8px;background:rgba(5,8,16,.45)}
+.venue-seat-map-stage{width:min(65%,360px);margin:0 auto 24px;padding:10px;text-align:center;border:1px solid rgba(167,139,250,.35);border-radius:5px;background:linear-gradient(90deg,rgba(167,139,250,.04),rgba(167,139,250,.18),rgba(167,139,250,.04));color:#d8caff;font-size:8px;letter-spacing:2px}
+.venue-seat-grid{display:grid;gap:7px;justify-content:center;overflow-x:auto}
+.venue-seat-row{display:flex;align-items:center;justify-content:center;gap:6px;min-width:max-content}
+.venue-seat-row>span{width:16px;color:#85899b;font-size:8px;text-align:center}
+.venue-seat-row button{width:29px;height:27px;border:1px solid rgba(167,139,250,.22);border-radius:5px;background:rgba(167,139,250,.12);color:#d8d1ee;font-size:8px;cursor:pointer}
+.venue-seat-row button:hover:not(:disabled){border-color:#d0bfff;background:rgba(167,139,250,.28)}
+.venue-seat-row button.chosen{border-color:#8fe0bd;background:#27694f;color:#fff;box-shadow:0 0 12px rgba(143,224,189,.2)}
+.venue-seat-row button:disabled{border-color:rgba(255,255,255,.04);background:#343746;color:#777b89;cursor:not-allowed;opacity:.65}
+.venue-seat-legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:20px;color:#999cac;font-size:8px}
+.venue-seat-legend span{display:flex;align-items:center;gap:6px}.venue-seat-legend i{width:8px;height:8px;border-radius:2px;background:rgba(167,139,250,.7)}.venue-seat-legend i.picked{background:#8fe0bd}.venue-seat-legend i.blocked{background:#555967}
+.venue-seat-summary{display:flex;justify-content:space-between;gap:15px;padding:15px;border:1px solid rgba(255,255,255,.08);border-radius:7px;background:rgba(255,255,255,.025)}
+.venue-seat-summary>div{display:grid;gap:7px}.venue-seat-summary>div:last-child{text-align:right}.venue-seat-summary strong{font:600 13px 'Space Grotesk';color:#e5ddff}
+.venue-seat-continue{width:100%;margin-top:14px}
+.venue-seat-disclaimer{margin:12px 0 0;color:#85899b;font-size:8px;line-height:1.7}
+@media(max-width:600px){.venue-seat-booking{padding:15px}.venue-seat-heading{flex-direction:column}.venue-seat-session{align-items:flex-start;flex-direction:column}.venue-seat-summary{flex-direction:column}.venue-seat-summary>div:last-child{text-align:left}.venue-seat-row button{width:25px;height:25px}.venue-seat-map{padding:16px 6px}}
